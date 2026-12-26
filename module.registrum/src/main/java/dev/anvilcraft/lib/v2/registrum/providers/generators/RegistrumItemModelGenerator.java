@@ -79,10 +79,19 @@ public class RegistrumItemModelGenerator extends ItemModelGenerators {
         this.itemModelOutput.accept(entry, ItemModelUtils.tintedModel(model, tint));
     }
 
+    /// Registers a `DynamicFluidContainerModel.Unbaked` item model for the given item.
+    ///
+    /// @param item  The target item
+    /// @param model The unbaked dynamic fluid container model
     public void generateFluidContainer(Item item, DynamicFluidContainerModel.Unbaked model) {
         this.itemModelOutput.accept(item, model);
     }
 
+    /// Generates and registers a `DynamicFluidContainerModel.Unbaked` item model from a common-safe bucket configuration.
+    ///
+    /// @param item   The target item
+    /// @param fluid  The fluid rendered inside the container
+    /// @param config The dynamic bucket model configuration
     public void generateFluidContainer(Item item, Fluid fluid, AbstractFluidBuilder.DynamicBucketModel config) {
         DynamicFluidContainerModel.Textures textures = new DynamicFluidContainerModel.Textures(
             Optional.ofNullable(config.particleTexture()).map(Material::new),
